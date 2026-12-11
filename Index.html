@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Respawn — Fórum de Jogos</title>
+<meta name="claude:search" content="Respawn é um fórum de jogos estilo Twitter onde qualquer pessoa publica dúvidas, escolhe o jogo, curte e responde. Visual roxo e meia-noite com muitas animações, partículas e neon. Parecido com um feed social de gamers.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#07040f;--card:#130a26;--card2:#1c1038;--line:#2e1a5c;--p:#9d4dff;--p2:#c084fc;--pink:#ff4de1;--text:#efe8ff;--mut:#9b8bc4;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;animation:float 18s ease-in-out infinite}
+.b1{width:420px;height:420px;background:#6d28d9;top:-120px;left:-100px}
+.b2{width:380px;height:380px;background:#c026d3;bottom:-120px;right:-80px;animation-delay:-6s}
+.b3{width:300px;height:300px;background:#312e81;top:40%;left:50%;animation-delay:-11s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,40px) scale(1.15)}66%{transform:translate(-40px,70px) scale(.9)}}
+.dot{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:var(--p2);box-shadow:0 0 10px var(--p2);animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh) translateX(30px);opacity:0}}
+.wrap{max-width:640px;margin:0 auto;padding:18px 14px 80px}
+header{text-align:center;padding:18px 0 8px;animation:drop .8s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-30px)}}
+h1{margin:0;font-size:clamp(34px,10vw,52px);letter-spacing:.14em;font-weight:900;background:linear-gradient(90deg,var(--p),var(--pink),var(--p2),var(--p));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;filter:drop-shadow(0 0 18px #9d4dff88)}
+@keyframes shine{to{background-position:300% 0}}
+.sub{color:var(--mut);margin:6px 0 0;min-height:1.4em}
+.sub::after{content:"▍";color:var(--pink);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.box,.post{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:16px;position:relative}
+.box{animation:rise2 .7s .2s both}
+@keyframes rise2{from{opacity:0;transform:translateY(30px) scale(.97)}}
+.box::before{content:"";position:absolute;inset:-1px;border-radius:19px;padding:1px;background:conic-gradient(from var(--a,0deg),transparent,var(--p),var(--pink),transparent 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 4s linear infinite;pointer-events:none}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+input,textarea,select{width:100%;background:#0c0618;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 12px;font:inherit;outline:none;transition:.25s}
+input:focus,textarea:focus,select:focus{border-color:var(--p);box-shadow:0 0 0 3px #9d4dff33,0 0 18px #9d4dff44}
+textarea{resize:none;min-height:80px;margin-top:8px}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin-top:14px;scrollbar-width:none}
+.chip{flex:none;background:#150b2c;border:1px solid var(--line);color:var(--mut);border-radius:99px;padding:7px 14px;font-size:14px;cursor:pointer;transition:.25s}
+.chip:hover{transform:translateY(-3px);color:var(--text);border-color:var(--p)}
+.chip.on{background:linear-gradient(90deg,var(--p),var(--pink));color:#fff;border-color:transparent;box-shadow:0 0 16px #9d4dff88}
+button{font:inherit;cursor:pointer;border:0}
+.go{margin-top:10px;width:100%;padding:12px;border-radius:12px;color:#fff;font-weight:700;background:linear-gradient(90deg,var(--p),var(--pink),var(--p));background-size:200% 100%;transition:.3s;position:relative;overflow:hidden;animation:shine2 3s linear infinite}
+@keyframes shine2{to{background-position:200% 0}}
+.go:hover{transform:translateY(-2px);box-shadow:0 8px 28px #c026d388}
+.go:active{transform:scale(.96)}
+.post{animation:pin .6s cubic-bezier(.2,1.1,.3,1) both;transition:transform .3s,box-shadow .3s,border-color .3s}
+@keyframes pin{from{opacity:0;transform:translateY(40px) scale(.94)}}
+.post:hover{transform:translateY(-4px);border-color:var(--p);box-shadow:0 12px 36px #9d4dff33}
+.post.fresh{animation:pin .6s both,glow 1.6s .6s}
+@keyframes glow{50%{box-shadow:0 0 40px #ff4de1aa}}
+.head{display:flex;align-items:center;gap:10px}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #9d4dff22,0 0 18px #9d4dff88}}
+.who{font-weight:700}.when{color:var(--mut);font-size:12px}
+.tag{margin-left:auto;font-size:12px;padding:4px 10px;border-radius:99px;background:#9d4dff22;color:var(--p2);border:1px solid #9d4dff55;white-space:nowrap}
+.txt{margin:10px 0;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.acts{display:flex;gap:6px}
+.act{background:transparent;color:var(--mut);padding:7px 12px;border-radius:99px;transition:.25s;position:relative}
+.act:hover{background:#9d4dff22;color:var(--text);transform:scale(1.07)}
+.act.liked{color:var(--pink)}
+.act.liked .h{display:inline-block;animation:beat .5s}
+@keyframes beat{40%{transform:scale(1.8) rotate(-12deg)}}
+.rep{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}
+.rep.open{grid-template-rows:1fr}
+.rep>div{overflow:hidden}
+.r{display:flex;gap:8px;margin-top:10px;padding:9px 11px;background:#0c0618;border-left:3px solid var(--p);border-radius:10px;animation:pin .4s both;font-size:14px}
+.r b{color:var(--p2)}
+.r span{white-space:pre-wrap;word-break:break-word}
+.rf{display:flex;gap:6px;margin-top:10px}
+.rf button{padding:0 14px;border-radius:12px;background:var(--p);color:#fff;font-weight:700;transition:.2s}
+.rf button:active{transform:scale(.9)}
+.empty{text-align:center;color:var(--mut);margin-top:40px;animation:float 5s ease-in-out infinite}
+.burst{position:fixed;pointer-events:none;font-size:18px;animation:fly .9s ease-out forwards;z-index:9}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) scale(.3) rotate(120deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="wrap">
+  <header><h1>RESPAWN</h1><p class="sub" id="sub"></p></header>
+  <div class="box">
+    <div class="row"><input id="name" maxlength="24" placeholder="Seu nick" autocomplete="nickname"><select id="game"></select></div>
+    <textarea id="msg" maxlength="400" placeholder="Qual é a sua dúvida? Ex.: como derrotar o chefe da fase 3?"></textarea>
+    <button class="go" id="send">Publicar dúvida 🚀</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div id="feed"></div>
+</div>
+<script>
+const GAMES=["Minecraft","Fortnite","Valorant","League of Legends","GTA V","Free Fire","Roblox","Outros"];
+const $=id=>document.getElementById(id);
+const COLORS=["#7c3aed","#c026d3","#4f46e5","#9333ea","#db2777","#6d28d9"];
+const esc=s=>String(s==null?"":s);
+let filter="Todos",posts=[],replies=[],store=null,liked={};
+try{liked=JSON.parse(localStorage.getItem("rs_liked")||"{}")}catch(e){}
+try{$("name").value=localStorage.getItem("rs_name")||""}catch(e){}
+
+// partículas
+const bg=document.querySelector(".bg");
+for(let i=0;i<26;i++){const d=document.createElement("i");d.className="dot";d.style.left=Math.random()*100+"%";d.style.animationDuration=8+Math.random()*12+"s";d.style.animationDelay=-Math.random()*15+"s";d.style.opacity=.3+Math.random()*.7;bg.appendChild(d)}
+
+// frases digitando
+const phrases=["Tire suas dúvidas de jogo 🎮","Ajude outros players 💜","Suba de nível juntos ⚡"];
+let pi=0,ci=0,del=false;
+(function type(){const p=phrases[pi];ci+=del?-1:1;$("sub").textContent=p.slice(0,ci);let t=del?30:70;if(!del&&ci===p.length){del=true;t=1400}else if(del&&ci===0){del=false;pi=(pi+1)%phrases.length;t=300}setTimeout(type,t)})();
+
+GAMES.forEach(g=>{const o=document.createElement("option");o.textContent=g;$("game").appendChild(o)});
+function renderChips(){const c=$("chips");c.textContent="";["Todos",...GAMES].forEach(g=>{const b=document.createElement("button");b.className="chip"+(g===filter?" on":"");b.textContent=g;b.onclick=()=>{filter=g;renderChips();render()};c.appendChild(b)})}
+renderChips();
+
+const ago=ts=>{const s=Math.max(0,(Date.now()-ts)/1000);if(s<60)return"agora";if(s<3600)return Math.floor(s/60)+" min";if(s<86400)return Math.floor(s/3600)+" h";return Math.floor(s/86400)+" d"};
+const color=n=>COLORS[[...esc(n)].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
+
+// ---- armazenamento (compartilhado se disponível; senão local) ----
+function localStore(){
+  const st={on:{}};
+  return{shared:false,
+    add(col,data){const id=col+Date.now()+Math.random();(col==="posts"?posts:replies).push({id,...data});st.cb&&st.cb()},
+    like(id,n){const p=posts.find(x=>x.id===id);if(p){p.likes=n;st.cb&&st.cb()}},
+    sub(cb){st.cb=cb;cb()}};
+}
+async function initStore(){
+  let db=null;
+  try{db=await claude.use("db")}catch(e){}
+  if(!db){store=localStore();store.sub(render);return}
+  store={shared:true,
+    add(col,data){return db.collection(col).add(data).catch(()=>{})},
+    like(id,n){return db.doc("posts/"+id).update({likes:n}).catch(()=>{})}};
+  const snapOf=(s)=>s.docs.map(d=>({id:d.id,...d.data()}));
+  db.collection("posts").orderBy("ts","desc").limit(100).onSnapshot(s=>{posts=snapOf(s);render()},()=>{});
+  db.collection("replies").orderBy("ts","asc").limit(500).onSnapshot(s=>{replies=snapOf(s);render()},()=>{});
+}
+
+// ---- render com DOM reaproveitado ----
+const nodes={},open={},seen={};let first=true;
+function mk(p){
+  const el=document.createElement("div");el.className="post"+(first?"":" fresh");
+  el.innerHTML='<div class="head"><div class="av"></div><div><div class="who"></div><div class="when"></div></div><div class="tag"></div></div><div class="txt"></div><div class="acts"><button class="act lk"><span class="h">🤍</span> <span class="n"></span></button><button class="act cm">💬 <span class="rc"></span></button></div><div class="rep"><div><div class="rl"></div><div class="rf"><input maxlength="300" placeholder="Responder…"><button>↩</button></div></div></div>';
+  el.querySelector(".who").textContent=esc(p.name);
+  el.querySelector(".av").textContent=esc(p.name).charAt(0).toUpperCase();
+  el.querySelector(".av").style.background=color(p.name);
+  el.querySelector(".tag").textContent=esc(p.game);
+  el.querySelector(".txt").textContent=esc(p.text);
+  const lk=el.querySelector(".lk");
+  lk.onclick=e=>{if(liked[p.id])return;liked[p.id]=1;try{localStorage.setItem("rs_liked",JSON.stringify(liked))}catch(x){}
+    const cur=posts.find(x=>x.id===p.id);store.like(p.id,((cur&&cur.likes)||0)+1);burst(e.clientX,e.clientY);upd(el,p.id)};
+  el.querySelector(".cm").onclick=()=>{open[p.id]=!open[p.id];upd(el,p.id)};
+  const inp=el.querySelector(".rf input"),sb=el.querySelector(".rf button");
+  const send=()=>{const t=inp.value.trim();if(!t)return;store.add("replies",{postId:p.id,name:nm(),text:t,ts:Date.now()});inp.value="";open[p.id]=true};
+  sb.onclick=send;inp.onkeydown=e=>{if(e.key==="Enter")send()};
+  return el;
+}
+function upd(el,id){
+  const p=posts.find(x=>x.id===id);if(!p)return;
+  el.querySelector(".when").textContent=ago(p.ts);
+  el.querySelector(".n").textContent=p.likes||0;
+  const lk=el.querySelector(".lk");lk.classList.toggle("liked",!!liked[id]);lk.querySelector(".h").textContent=liked[id]?"💜":"🤍";
+  const rs=replies.filter(r=>r.postId===id);
+  el.querySelector(".rc").textContent=rs.length||"";
+  el.querySelector(".rep").classList.toggle("open",!!open[id]);
+  const rl=el.querySelector(".rl"),key=rs.map(r=>r.id).join();
+  if(seen[id]!==key){seen[id]=key;rl.textContent="";rs.forEach(r=>{const d=document.createElement("div");d.className="r";const b=document.createElement("b");b.textContent=esc(r.name);const s=document.createElement("span");s.textContent=esc(r.text);d.append(b,s);rl.appendChild(d)})}
+}
+function render(){
+  const feed=$("feed");
+  const list=posts.filter(p=>filter==="Todos"||p.game===filter).sort((a,b)=>(b.ts||0)-(a.ts||0));
+  let em=feed.querySelector(".empty");
+  if(!list.length){if(!em){em=document.createElement("div");em.className="empty";em.textContent="🌌 Nenhuma dúvida por aqui ainda. Seja o primeiro!";feed.appendChild(em)}}else if(em)em.remove();
+  const keep=new Set(list.map(p=>p.id));
+  Object.keys(nodes).forEach(id=>{if(!keep.has(id)){nodes[id].remove();delete nodes[id]}});
+  let ref=feed.firstChild;
+  list.forEach(p=>{
+    let el=nodes[p.id];if(!el){el=nodes[p.id]=mk(p)}
+    upd(el,p.id);
+    if(el!==ref)feed.insertBefore(el,ref);else ref=ref.nextSibling;
+  });
+  if(posts.length)first=false;
+}
+function nm(){const n=$("name").value.trim()||"Anônimo";try{localStorage.setItem("rs_name",n)}catch(e){}return n}
+function burst(x,y){for(let i=0;i<8;i++){const b=document.createElement("div");b.className="burst";b.textContent=["💜","✨","⚡","💫"][i%4];b.style.left=x+"px";b.style.top=y+"px";b.style.setProperty("--x",(Math.random()*160-80)+"px");b.style.setProperty("--y",(-40-Math.random()*110)+"px");document.body.appendChild(b);setTimeout(()=>b.remove(),950)}}
+$("send").onclick=e=>{const t=$("msg").value.trim();if(!t){$("msg").focus();return}
+  first=false;store.add("posts",{name:nm(),game:$("game").value,text:t,likes:0,ts:Date.now()});$("msg").value="";burst(e.clientX,e.clientY)};
+setInterval(()=>posts.forEach(p=>{const el=nodes[p.id];if(el)el.querySelector(".when").textContent=ago(p.ts)}),30000);
+initStore();
+</script>
+</body>
+</html>
